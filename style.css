@@ -1,0 +1,944 @@
+/* Variáveis de Tema */
+:root {
+    /* CORES DE FUNDO (Baseadas no preto do logo) */
+    --bg-color: #050505;        /* Preto quase absoluto para o fundo geral */
+    --sidebar-bg: #0a0a0a;      /* Preto um pouco mais suave para o menu lateral */
+    --card-bg: #141414;         /* Cinza grafite bem escuro para cartões e tabelas (fundo do escudo) */
+
+    /* COR PRINCIPAL (Vermelho "445") */
+    --primary: #d61a1f;         /* Vermelho do logo para botões e destaques */
+    --primary-hover: #ad1518;   /* Vermelho mais escuro para quando passar o mouse por cima */
+    --accent-blue: #d61a1f;     /* Caso o sistema use azul em algum ícone, força o vermelho */
+
+    /* TEXTOS (Baseado no "GARAGE MULTIMARCAS") */
+    --text-primary: #ffffff;    /* Branco puro para títulos e textos principais */
+    --text-secondary: #a3a3a3;  /* Cinza claro para subtítulos e textos secundários */
+
+    /* BORDAS E LINHAS */
+    --border-color: #2b2b2b;    /* Linhas divisórias em cinza escuro */
+
+    /* STATUS (Mantendo o padrão universal, mas adaptado ao tema escuro) */
+    --success: #10b981;         /* Verde para lucro/entradas */
+    --danger: #ef4444;          /* Vermelho padrão para perdas/saídas */
+    --warning: #f59e0b;         /* Laranja para alertas */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar.collapsed .sidebar-header h2,
+.sidebar.collapsed .nav-link span {
+    display: none;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--accent-blue);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+}
+
+.nav-link {
+    padding: 15px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--accent-blue);
+    border-left: 4px solid var(--accent-blue);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.topbar {
+    height: 70px;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Views & Cards */
+.view {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.4s ease;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.view-header {
+    margin-bottom: 30px;
+}
+
+.view-header p {
+    color: var(--text-secondary);
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* KPIs */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background-color: var(--bg-panel);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--accent-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.kpi-data h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: normal;
+}
+
+.kpi-data p {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Charts */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+.chart-container {
+    background-color: var(--bg-panel);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+/* Tabelas e Formulários */
+.card {
+    background-color: var(--bg-panel);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.table-actions {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--accent-blue);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge.disponível { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
+.badge.reservado { background-color: rgba(245, 158, 11, 0.2); color: var(--warning); }
+.badge.vendido { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
+/* Adicionado abaixo: */
+.badge.em-preparação { background-color: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+/* Botões */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Modais */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--bg-panel);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    border: 1px solid var(--border-color);
+}
+
+.close {
+    float: right;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+/* =========================================
+   MODO ESCURO ELEGANTE - GARAGE 445
+   ========================================= */
+
+/* Fundo geral (Cinza chumbo bem escuro, mais confortável que preto puro) */
+body, html, main, .main-content {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Menu Lateral: Cinza levemente mais claro que o fundo para dar profundidade */
+aside, .sidebar, .menu, .sidebar-container {
+    background-color: #1a1a1a !important;
+    border-right: 1px solid #2a2a2a !important; 
+}
+
+/* Links do menu: Cinza claro */
+.sidebar a, .menu a, .nav-item {
+    color: #a0a0a0 !important;
+}
+
+/* Efeito ao clicar no menu (Fundo sutil, barrinha vermelha discreta) */
+.sidebar a:hover, .sidebar a.active, .menu a:hover, .menu a.active, .nav-item.active {
+    background-color: rgba(214, 26, 31, 0.08) !important; 
+    color: #ffffff !important;
+    border-right: 3px solid #d61a1f !important;
+}
+
+/* Cartões e Paineis: Cinza grafite com bordas bem suaves */
+.card, .kpi-card, .table-container, .modal-content, .dashboard-cards > div {
+    background-color: #1e1e1e !important;
+    border: 1px solid #2e2e2e !important; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Textos principais em branco suave, secundários em cinza */
+h1, h2, h3, h4, .kpi-card h3, .view-header h1 {
+    color: #ffffff !important;
+}
+
+p, span, .view-header p {
+    color: #9ca3af !important;
+}
+
+/* Ícones de destaque (Vermelho da logo, mas com fundo translúcido para não gritar) */
+.kpi-icon {
+    background-color: rgba(214, 26, 31, 0.15) !important;
+    color: #d61a1f !important;
+}
+
+/* Botões: O vermelho da sua logo entra aqui para chamar atenção para a ação */
+.btn, .btn-primary {
+    background-color: #d61a1f !important;
+    color: #ffffff !important;
+    border: none !important; 
+}
+
+.btn:hover {
+    background-color: #b01519 !important; /* Vermelho um pouco mais escuro no hover */
+}
+
+/* Tabelas: Cabeçalho em cinza escuro integrado, sem vermelho */
+table th {
+    background-color: #252525 !important; 
+    color: #d1d5db !important;
+    border-bottom: 1px solid #374151 !important; 
+}
+
+/* Linhas da tabela */
+table td {
+    background-color: transparent !important;
+    border-bottom: 1px solid #2e2e2e !important;
+    color: #d1d5db !important;
+}
+
+/* Efeito ao passar o mouse na tabela (Clareia de leve a linha) */
+table tr:hover td {
+    background-color: #2a2a2a !important; 
+}
+
+/* Inputs de formulário */
+input, select, textarea, .form-control {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #374151 !important; 
+}
+
+/* Borda fica vermelha apenas quando você clica para digitar algo */
+input:focus, select:focus, textarea:focus, .form-control:focus {
+    border-color: #d61a1f !important;
+    outline: none !important;
+}
+/* =========================================
+   AJUSTES DE DESTAQUE E CONTRASTE
+   ========================================= */
+
+/* Deixa os valores e números dos KPIs brancos e em negrito para leitura rápida */
+.kpi-card p, .kpi-data p, .kpi-card span, #caixa-entradas, #caixa-saidas, #caixa-lucro {
+    color: #ffffff !important;
+    font-weight: bold !important;
+    font-size: 1.1em !important; /* Aumenta levemente o tamanho do número */
+}
+
+/* Clareia sutilmente as linhas de borda dos cartões para separá-los melhor do fundo */
+.card, .kpi-card, .table-container, .dashboard-cards > div {
+    border: 1px solid #404040 !important; 
+}
+
+/* Linhas divisórias internas e separadores mais visíveis */
+hr, .divider {
+    border-color: #404040 !important;
+}
+/* =========================================
+   ESTILOS DA LOGO DO SISTEMA
+   ========================================= */
+.sidebar-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px; /* Dá um respiro em volta da logo */
+}
+
+.logo-sistema {
+    max-width: 100%; /* Impede que a logo vaze para fora do menu */
+    height: auto; /* Mantém a proporção original da imagem (não achata) */
+    object-fit: contain; /* Garante que a imagem se ajuste perfeitamente ao espaço */
+    display: block;
+}
+/* =========================================
+   ESTILOS DA LOGO NA BARRA SUPERIOR (TOPBAR)
+   ========================================= */
+
+/* Topbar Padrão (Para todas as outras telas - Pequena) */
+.topbar {
+    height: 70px !important;
+    transition: height 0.3s ease; /* Faz a animação suave ao diminuir/aumentar */
+}
+
+/* Esconde a logo nas outras telas por padrão */
+.topbar-logo-container {
+    display: none; 
+}
+
+/* =========================================
+   TOPBAR MODO DASHBOARD (GIGANTE)
+   ========================================= */
+.topbar.dashboard-mode {
+    height: 180px !important;
+}
+
+.topbar.dashboard-mode .topbar-logo-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 10px 20px;
+}
+
+.topbar-logo {
+    max-height: 160px;
+    width: 100%;
+    max-width: 1200px;
+    object-fit: contain;
+}
+/* Variáveis de Tema */
+:root {
+    --bg-color: #050505;
+    --sidebar-bg: #0a0a0a;
+    --card-bg: #141414;
+    --primary: #d61a1f;
+    --primary-hover: #ad1518;
+    --accent-blue: #d61a1f;
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+    --border-color: #2b2b2b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: #1a1a1a;
+    border-right: 1px solid #2a2a2a;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar.collapsed .sidebar-header h2,
+.sidebar.collapsed .nav-link span {
+    display: none;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #2a2a2a;
+    color: var(--accent-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+}
+
+.nav-link {
+    padding: 15px 20px;
+    color: #a0a0a0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(214, 26, 31, 0.08);
+    color: #ffffff;
+    border-left: 4px solid #d61a1f;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: #121212;
+}
+
+/* TOPBAR E LOGO */
+.topbar {
+    height: 70px;
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    transition: height 0.3s ease;
+}
+
+.topbar-logo-container {
+    display: none; 
+}
+
+/* Modo Dashboard: Logo Gigante */
+.topbar.dashboard-mode {
+    height: 180px;
+}
+
+.topbar.dashboard-mode .topbar-logo-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 10px 20px;
+}
+
+.topbar-logo {
+    max-height: 160px;
+    width: 100%;
+    max-width: 1200px;
+    object-fit: contain;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Views & Cards */
+.view {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.4s ease;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.view-header {
+    margin-bottom: 30px;
+}
+
+.view-header h1 { color: #ffffff; }
+.view-header p { color: #9ca3af; }
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* KPIs */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #404040;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(214, 26, 31, 0.15);
+    color: #d61a1f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.kpi-data h3 {
+    font-size: 0.9rem;
+    color: #ffffff;
+    font-weight: normal;
+}
+
+.kpi-data p, #caixa-entradas, #caixa-saidas, #caixa-lucro {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Charts & Tabela */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+.chart-container, .card, .table-container {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #404040;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.table-actions {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #121212;
+    border: 1px solid #374151;
+    color: #e0e0e0;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #d61a1f;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background-color: #252525;
+    color: #d1d5db;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #374151;
+}
+
+.data-table td {
+    padding: 15px;
+    background-color: transparent;
+    border-bottom: 1px solid #2e2e2e;
+    color: #d1d5db;
+}
+
+.data-table tr:hover td {
+    background-color: #2a2a2a;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.badge.disponível { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
+.badge.reservado { background-color: rgba(245, 158, 11, 0.2); color: var(--warning); }
+.badge.vendido { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
+.badge.em-preparação { background-color: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+
+/* Botões */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #d61a1f;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #b01519;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid #374151;
+    color: #e0e0e0;
+}
+
+/* Modais */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    border: 1px solid #404040;
+}
+
+.close {
+    float: right;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #a0a0a0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================================
+   RESPONSIVIDADE (CELULARES)
+   ========================================= */
+/* =========================================
+   RESPONSIVIDADE (CELULARES) - CORRIGIDO
+   ========================================= */
+@media (max-width: 768px) {
+    /* Menu Lateral Flutuante */
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100%;
+        box-shadow: 2px 0 15px rgba(0,0,0,0.8);
+    }
+    
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* 1. CORREÇÃO DA BARRA SUPERIOR E LOGO */
+    .topbar {
+        padding: 0 15px; /* Reduz a margem das bordas */
+    }
+    
+    .topbar.dashboard-mode {
+        height: 100px !important; /* Altura ideal para o banner no celular */
+    }
+    
+    .topbar-logo-container {
+        padding: 0 10px; /* Libera mais espaço lateral */
+    }
+
+    .topbar-logo {
+        max-height: 70px; /* Permite que a imagem preencha melhor */
+    }
+
+    /* Esconde a palavra "Administrador" no celular para a logo poder crescer */
+    .user-info span {
+        display: none;
+    }
+
+    /* 2. CORREÇÃO DOS GRÁFICOS */
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        padding: 15px 10px; /* Menos margem interna */
+    }
+    
+    /* Trava a altura dos gráficos para eles não ficarem esticados na vertical */
+    .chart-container canvas {
+        max-height: 250px !important; 
+    }
+
+    /* 3. CORREÇÃO DA TABELA */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px;
+    }
+    
+    .data-table {
+        white-space: nowrap;
+    }
+
+    /* Diminui o respiro e a fonte da tabela para caber mais colunas na tela */
+    .data-table th, .data-table td {
+        padding: 10px; 
+        font-size: 0.85rem; 
+    }
+
+    /* Formulários e Cabeçalhos (Mantido) */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flex-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .view-header button {
+        width: 100%; 
+    }
+}
+
+/* Documentos PDF dos veículos - Garage 445 */
+.documents-modal {
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.documents-modal h2 { margin-bottom: 8px; }
+.documents-subtitle { color: var(--text-secondary); margin: 0 0 22px; }
+.documents-help { display: block; color: var(--text-secondary); margin-top: 7px; }
+.documents-list-area { margin-top: 26px; }
+.documents-list-area h3 { margin-bottom: 12px; }
+.documents-list { display: flex; flex-direction: column; gap: 10px; }
+.document-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-dark);
+}
+.document-file-icon { color: #e53935; font-size: 1.6rem; }
+.document-details { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.document-details strong { overflow-wrap: anywhere; }
+.document-details small, .documents-empty { color: var(--text-secondary); }
+.document-actions { display: flex; gap: 8px; }
+.document-delete { color: var(--danger); }
+.documents-error { color: var(--danger); }
+@media (max-width: 600px) {
+    .documents-modal { padding: 20px; }
+    .document-item { align-items: flex-start; }
+    .document-actions { flex-direction: column; }
+}

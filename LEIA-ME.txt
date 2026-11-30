@@ -1,0 +1,27 @@
+GARAGE 445 - VERSAO COM MASCARAS
+
+Arquivos do projeto:
+- index.html: campos com limites e teclados apropriados.
+- script.js: máscaras de CPF/CNPJ, telefone e placa, além da validação de quantidade de dígitos.
+- api.js, config.js e style.css: mantidos do projeto original.
+
+MASCARAS IMPLEMENTADAS
+- CPF: 000.000.000-00 (11 números)
+- CNPJ: 00.000.000/0000-00 (14 números)
+- Telefone fixo: (00) 0000-0000 (10 números)
+- Celular: (00) 00000-0000 (11 números)
+- Placa: 7 caracteres alfanuméricos em maiúsculas (padrão antigo ou Mercosul)
+
+A validação de CPF/CNPJ neste ajuste confere a quantidade de dígitos, mas não calcula os dígitos verificadores.
+
+Para usar, substitua os arquivos correspondentes no seu projeto, mantendo os demais arquivos e a estrutura de pastas. Faça uma cópia de segurança antes de substituir.
+
+
+ARQUIVOS PDF DOS VEICULOS
+- Na lista de veículos, use o ícone de pasta para abrir os documentos daquele carro.
+- É possível anexar vários PDFs, baixar e excluir cada documento.
+- O limite implementado é de 15 MB por arquivo.
+- Os PDFs são armazenados no IndexedDB do navegador, separados dos dados cadastrais do LocalStorage.
+- Os arquivos ficam neste navegador e neste dispositivo. Não há sincronização automática entre computadores e eles não são enviados para um servidor.
+- Limpar os dados do sistema também apaga os PDFs armazenados. Excluir um veículo também exclui seus PDFs.
+- Faça backup dos documentos importantes separadamente. Para uso em vários computadores, será necessário integrar o sistema a um servidor e banco de arquivos.

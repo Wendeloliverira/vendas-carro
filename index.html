@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AutoSys - Gestão de Veículos</title>
+    <!-- O ?v=3 no final força o navegador a baixar a versão nova do design -->
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.js"></script> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- BARRA LATERAL / SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fa-solid fa-car-side"></i> Garage 445</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-target="dashboard"><i class="fa-solid fa-chart-line"></i> <span>Dashboard</span></a>
+            <a href="#" class="nav-link" data-target="veiculos"><i class="fa-solid fa-car"></i> <span>Veículos</span></a>
+            <a href="#" class="nav-link" data-target="caixa"><i class="fa-solid fa-wallet"></i> <span>Caixa</span></a>
+            <a href="#" class="nav-link" data-target="clientes"><i class="fa-solid fa-users"></i> <span>Clientes</span></a>
+            <a href="#" class="nav-link" data-target="configuracoes"><i class="fa-solid fa-gear"></i> <span>Configurações</span></a>
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+        <header class="topbar">
+            <button id="toggle-sidebar" class="btn-icon" aria-label="Alternar menu lateral"><i class="fa-solid fa-bars"></i></button>
+            
+            <div class="topbar-logo-container">
+                <img src="LogoEsticada.webp" alt="Banner Garage 445" class="topbar-logo">
+            </div>
+
+            <div class="user-info">
+                <span>Administrador</span>
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+        </header>
+
+        <!-- ABA: DASHBOARD -->
+        <section id="dashboard" class="view active">
+            <header class="view-header">
+                <h1>Dashboard Inicial</h1>
+                <p>Resumo financeiro e operacional</p>
+            </header>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-car"></i></div>
+                    <div class="kpi-data">
+                        <h3>Veículos em Estoque</h3>
+                        <p id="kpi-estoque">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div class="kpi-data">
+                        <h3>Valor Investido</h3>
+                        <p id="kpi-investido">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-tags"></i></div>
+                    <div class="kpi-data">
+                        <h3>Valor Estimado</h3>
+                        <p id="kpi-estimado">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="kpi-data">
+                        <h3>Vendidos no Mês</h3>
+                        <p id="kpi-vendidos">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="card chart-wrapper">
+                    <div class="chart-container">
+                        <canvas id="lucroChart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-wrapper">
+                    <div class="chart-container">
+                        <canvas id="vendasChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: VEÍCULOS -->
+        <section id="veiculos" class="view">
+            <header class="view-header flex-between">
+                <div>
+                    <h1>Gestão de Veículos</h1>
+                    <p>Controle de estoque, entrada e saída</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="app.openModal('modal-veiculo')">
+                    <i class="fa-solid fa-plus"></i> Novo Veículo
+                </button>
+            </header>
+
+            <div class="card">
+                <div class="table-actions">
+                    <input type="text" id="search-veiculo" placeholder="Buscar por marca, modelo ou placa..." class="form-control" aria-label="Buscar veículo">
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="table-veiculos">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Veículo</th>
+                                <th>Placa</th>
+                                <th>Ano</th>
+                                <th>Status</th>
+                                <th>Valor Venda</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: CAIXA -->
+        <section id="caixa" class="view">
+            <header class="view-header flex-between">
+                <div>
+                    <h1>Fluxo de Caixa</h1>
+                    <p>Gerenciamento de compras e vendas</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="app.openModal('modal-caixa')">
+                    <i class="fa-solid fa-plus"></i> Nova Transação
+                </button>
+            </header>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background-color: rgba(16, 185, 129, 0.2); color: var(--success);"><i class="fa-solid fa-arrow-up"></i></div>
+                    <div class="kpi-data">
+                        <h3>Total Entradas</h3>
+                        <p id="caixa-entradas" style="color: var(--success)">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background-color: rgba(239, 68, 68, 0.2); color: var(--danger);"><i class="fa-solid fa-arrow-down"></i></div>
+                    <div class="kpi-data">
+                        <h3>Total Saídas</h3>
+                        <p id="caixa-saidas" style="color: var(--danger)">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background-color: rgba(59, 130, 246, 0.2); color: var(--accent-blue);"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="kpi-data">
+                        <h3>Saldo Final</h3>
+                        <p id="caixa-lucro">R$ 0,00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card table-container">
+                <table class="data-table" id="table-caixa">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ABA: CLIENTES -->
+        <section id="clientes" class="view">
+            <header class="view-header flex-between">
+                <div>
+                    <h1>Clientes</h1>
+                    <p>Cadastro e histórico de clientes</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="app.openModal('modal-cliente')">
+                    <i class="fa-solid fa-plus"></i> Novo Cliente
+                </button>
+            </header>
+
+            <div class="card table-container">
+                <table class="data-table" id="table-clientes">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF/CNPJ</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ABA: CONFIGURAÇÕES -->
+        <section id="configuracoes" class="view">
+            <header class="view-header">
+                <h1>Configurações</h1>
+                <p>Preferências do sistema</p>
+            </header>
+            <div class="card">
+                <h3><i class="fa-solid fa-database"></i> Gerenciamento de Banco de Dados</h3>
+                <p style="margin: 10px 0; color: var(--text-secondary);">Atenção: Limpar os dados apagará todos os registros de veículos, clientes e fluxo de caixa.</p>
+                <button type="button" class="btn btn-secondary" style="color: var(--danger); border-color: var(--danger); margin-top: 15px;" onclick="app.limparDados()">
+                    <i class="fa-solid fa-trash"></i> Resetar Sistema (Apagar Dados)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: VEÍCULO -->
+    <div id="modal-veiculo" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close" onclick="app.closeModal('modal-veiculo')">&times;</button>
+            <h2>Cadastrar Novo Veículo</h2>
+            <form id="form-veiculo">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Marca</label>
+                        <select id="v-marca" class="form-control" required><option value="">Carregando...</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <select id="v-modelo" class="form-control" required><option value="">Selecione a marca</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ano</label>
+                        <select id="v-ano" class="form-control" required><option value="">Selecione o modelo</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor FIPE</label>
+                        <input type="text" id="v-fipe" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Placa</label>
+                        <input type="text" id="v-placa" class="form-control" maxlength="7" inputmode="text" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor de Compra (R$)</label>
+                        <input type="number" step="0.01" id="v-compra" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gastos Iniciais/Despesas (R$)</label>
+                        <input type="number" step="0.01" id="v-gastos" class="form-control" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Anunciado (R$)</label>
+                        <input type="number" step="0.01" id="v-venda" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="v-status" class="form-control" required>
+                            <option value="Disponível">Disponível</option>
+                            <option value="Em preparação">Em preparação</option>
+                            <option value="Reservado">Reservado</option>
+                            <option value="Vendido">Vendido</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-veiculo')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR VEÍCULO -->
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close" onclick="app.closeModal('modal-editar')">&times;</button>
+            <h2>Editar Veículo</h2>
+            <form id="form-editar">
+                <input type="hidden" id="e-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Veículo</label>
+                        <input type="text" id="e-veiculo-nome" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Placa</label>
+                        <input type="text" id="e-placa" class="form-control" maxlength="7" inputmode="text" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor de Compra (R$)</label>
+                        <input type="number" step="0.01" id="e-compra" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Anunciado (R$)</label>
+                        <input type="number" step="0.01" id="e-venda" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="e-status" class="form-control" required>
+                            <option value="Disponível">Disponível</option>
+                            <option value="Em preparação">Em preparação</option>
+                            <option value="Reservado">Reservado</option>
+                            <option value="Vendido">Vendido</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="e-valor-final-group" style="display:none;">
+                        <label>Valor Final de Venda (R$)</label>
+                        <input type="number" step="0.01" id="e-valor-final" class="form-control">
+                    </div>
+                    <div class="form-group" id="e-cliente-group" style="display:none;">
+                        <label>Cliente Comprador</label>
+                        <select id="e-cliente" class="form-control">
+                            <option value="">Selecione o cliente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-editar')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CAIXA -->
+    <div id="modal-caixa" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close" onclick="app.closeModal('modal-caixa')">&times;</button>
+            <h2>Nova Transação</h2>
+            <form id="form-caixa">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <input type="text" id="c-descricao" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="c-tipo" class="form-control" required>
+                            <option value="Entrada">Entrada (Receita)</option>
+                            <option value="Saída">Saída (Despesa)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor (R$)</label>
+                        <input type="number" step="0.01" id="c-valor" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-caixa')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Transação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: DOCUMENTOS DO VEÍCULO -->
+    <div id="modal-documentos" class="modal">
+        <div class="modal-content documents-modal">
+            <button type="button" class="close" onclick="app.closeModal('modal-documentos')">&times;</button>
+            <h2><i class="fa-solid fa-folder-open"></i> Documentos do veículo</h2>
+            <p id="documentos-veiculo-info" class="documents-subtitle"></p>
+
+            <form id="form-documentos">
+                <input type="hidden" id="documentos-veiculo-id">
+                <div class="form-group">
+                    <label for="documentos-arquivos">Selecionar arquivos PDF</label>
+                    <input type="file" id="documentos-arquivos" class="form-control" accept="application/pdf,.pdf" multiple required>
+                    <small class="documents-help">Você pode selecionar mais de um PDF. Limite de 15 MB por arquivo.</small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Salvar documentos</button>
+                </div>
+            </form>
+
+            <div class="documents-list-area">
+                <h3>Arquivos salvos</h3>
+                <div id="lista-documentos" class="documents-list">
+                    <p class="documents-empty">Carregando documentos...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CLIENTE -->
+    <div id="modal-cliente" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close" onclick="app.closeModal('modal-cliente')">&times;</button>
+            <h2>Cadastrar Novo Cliente</h2>
+            <form id="form-cliente">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="cli-nome" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CPF/CNPJ</label>
+                        <input type="text" id="cli-cpf" class="form-control" placeholder="Digite CPF ou CNPJ" inputmode="numeric" maxlength="18" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="text" id="cli-telefone" class="form-control" placeholder="(48) 99999-9999" inputmode="numeric" maxlength="15" autocomplete="tel" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-cliente')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
